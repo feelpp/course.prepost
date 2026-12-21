@@ -52,7 +52,7 @@ submesh.plot(show_edges=True)
 
 You can include {feelpp} code cells in your notebook using the `[source,python]` block macro.
 
-[%dynamic%open,python]
+[source,python]
 ----
 import feelpp.core as fppc
 app = fppc.Environment(["myapp"],config=fppc.globalRepository("myapp"))

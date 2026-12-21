@@ -20,33 +20,36 @@ on:
 jobs:
 
   docs:
-    runs-on: self-antora
+    runs-on: ubuntu-24.04
     name: Build Antora Site
     if: "!contains(github.event.head_commit.message, 'docs skip')"
+    permissions:
+      contents: write
     steps:
-    - uses: actions/checkout@v4
-    - name: Install credentials
-      run: echo https://$GITHUB_OAUTH:@github.com > $HOME/.git-credentials
-      env:
-        GITHUB_OAUTH: ${{ secrets.CR_PAT_WORKFLOW }}
-    - name: Install NPM dependencies
-      run: npm install
-    - name: Install Python dependencies
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '22'
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+    - uses: astral-sh/setup-uv@v9
+    - name: Prepare the notebook environment
       run: |
-          python -m venv --system-site-packages .venv
-          source .venv/bin/activate
-          pip install -I -r requirements.txt        
-    - name: Build Antora Site
+        uv venv --python 3.12
+        uv pip install ipython
+        echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+    - name: Build the course and verify Pagefind
       run: |
-          source .venv/bin/activate
-          npm run antora
+        npm ci --ignore-scripts
+        npm run antora
+        npm run check:search
+        touch public/.nojekyll
     - name: Deploy
-      if: ${{ github.ref_name == 'master' }}
+      if: github.ref == 'refs/heads/master'
       uses: JamesIves/github-pages-deploy-action@v4
       with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: gh-pages # The branch the action should deploy to.
-          folder: public # The folder the action should deploy.
-          clean: true
-          clean-exclude: |
-            .nojekyll
+        branch: gh-pages
+        folder: public

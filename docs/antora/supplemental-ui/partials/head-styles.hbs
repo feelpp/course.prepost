@@ -1,0 +1,20 @@
+<link rel="stylesheet" href="{{{uiRootPath}}}/css/site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+{{#if env.SITE_LISTING_EXTENSION_ENABLED}}
+<link rel="stylesheet" href="{{{uiRootPath}}}/css/listing.css">
+{{/if}}
+<style>
+  .doc iframe[src*="docs.google.com/presentation/"] {
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+    aspect-ratio: 960 / 569;
+  }
+  .doc nav.pagination { margin-inline: 0; }
+  @media screen and (min-width: 1024px) {
+    .navbar-template-project .search-results.pagefind-results {
+      right: 0;
+      left: auto;
+    }
+  }
+</style>

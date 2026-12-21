@@ -27,13 +27,13 @@ ext:
     - run:
         command: ./generate-jupyter.sh docs/modules/ROOT
       scan:
-        dir: jupyter/
+        dir: jupyter/ROOT
         files: '**/*.ipynb'
         base: modules/ROOT/attachments/
     - run:
         command: ./generate-jupyter.sh docs/modules/exos
       scan:
-        dir: jupyter/
+        dir: jupyter/exos
         files: '**/*.ipynb'
         base: modules/exos/attachments/
 nav:
