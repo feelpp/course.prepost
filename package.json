@@ -1,17 +1,17 @@
 {
   "private": true,
-  "name": "course-project-dash",
-  "description": "The Course Project Dash documentation",
+  "name": "course.prepost",
+  "description": "Pre/Post Processing for Scientific Computing",
   "version": "2.1.0",
   "license": "AGPL-3.0",
   "author": "The Course Project Dash Team",
-  "homepage": "https://github.com/feelpp/course-project-dash#readme",
+  "homepage": "https://github.com/feelpp/course.prepost#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/feelpp/course-project-dash.git"
+    "url": "git+https://github.com/feelpp/course.prepost.git"
   },
   "bugs": {
-    "url": "https://github.com/feelpp/course-project-dash/issues"
+    "url": "https://github.com/feelpp/course.prepost/issues"
   },
   "contributors": [
     {
@@ -22,15 +22,17 @@
   "scripts": {
     "prose": "write-good --parse **/*.adoc",
     "start": "http-server public/ -d -i",
-    "antora": "npx antora --stacktrace generate --cache-dir cache --clean site.yml",
+    "antora": "antora --stacktrace generate --cache-dir cache --clean --log-failure-level error site.yml",
+    "check:search": "node docs/antora/check-search.mjs",
     "validate": "npx antora --stacktrace generate --cache-dir cache --generator ./generator/xref-validator.js --clean site.yml",
     "linkcheck": "broken-link-checker --filter-level 3 --recursive --verbose"
   },
   "dependencies": {
-    "@antora/cli": "^3.1",
+    "@antora/cli": "3.2.3",
     "@antora/collector-extension": "^1.0.0-beta.2",
-    "@antora/site-generator-default": "^3.1",
+    "@antora/site-generator-default": "3.2.3",
     "@asciidoctor/core": "~2.2.8",
+    "@feelpp/antora-extensions": "1.3.0",
     "@feelpp/asciidoctor-extensions": "1.0.0-rc.11",
     "asciidoctor": "~2.2.8",
     "asciidoctor-jupyter": "^0.7.0",
